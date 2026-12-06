@@ -159,3 +159,14 @@ VALUES
 (2, 4, 'admin.rio@spot.com'),
 (2, 5, 'admin.suape@spot.com'),
 (2, 6, 'admin.itajai@spot.com');
+
+CREATE TABLE capacidade_servidor_componente (
+    fk_servidor INT NOT NULL,
+    fk_componente INT NOT NULL,
+    capacidade_fisica DOUBLE NULL,
+    unidade_capacidade VARCHAR(30) NULL,
+    identificador_capacidade VARCHAR(100) NULL,
+    PRIMARY KEY (fk_servidor, fk_componente),
+    FOREIGN KEY (fk_servidor) REFERENCES servidor(id_servidor),
+    FOREIGN KEY (fk_componente) REFERENCES componente(id_componente)
+);
