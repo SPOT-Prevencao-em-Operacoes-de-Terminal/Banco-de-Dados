@@ -170,3 +170,17 @@ CREATE TABLE capacidade_servidor_componente (
     FOREIGN KEY (fk_servidor) REFERENCES servidor(id_servidor),
     FOREIGN KEY (fk_componente) REFERENCES componente(id_componente)
 );
+
+CREATE TABLE relatorio (
+    id_relatorio   INT AUTO_INCREMENT PRIMARY KEY,
+    fk_empresa     INT NOT NULL,
+    tipo           VARCHAR(10) NOT NULL DEFAULT 'semanal',  
+    periodo_inicio DATETIME NOT NULL,                       
+    periodo_fim    DATETIME NOT NULL,                       
+    gerado_em      DATETIME NOT NULL,                       
+    enviado_em     DATETIME NULL,                           
+    nome_arquivo   VARCHAR(120) NOT NULL,
+    arquivo        MEDIUMBLOB NOT NULL,                     
+    CONSTRAINT fk_relatorio_empresa FOREIGN KEY (fk_empresa) REFERENCES empresa(id_empresa),
+    UNIQUE KEY uq_relatorio (fk_empresa, tipo, periodo_inicio)
+);
